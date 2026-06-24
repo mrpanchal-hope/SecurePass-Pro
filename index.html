@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecurePass X</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<div class="overlay"></div>
+
+<div class="main-container">
+
+    <header>
+
+        <div class="logo-section">
+
+            <h1>SECUREPASS X</h1>
+
+            <p>Password Threat Intelligence Platform</p>
+
+        </div>
+
+        <div class="status-panel">
+
+            <span class="status-dot"></span>
+            SYSTEM ONLINE
+
+        </div>
+
+    </header>
+
+    <section class="hero">
+
+        <div class="terminal">
+
+            <div id="terminal-output"></div>
+
+        </div>
+
+    </section>
+
+    <section class="password-section">
+
+        <div class="glass-card">
+
+            <h2>Password Analysis Engine</h2>
+
+            <form method="POST">
+
+                <div class="password-wrapper">
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        value="{{ result.password if result else '' }}"
+                        placeholder="Enter password..."
+                        onkeyup="checkStrength()">
+
+                    <button
+                        type="button"
+                        class="eye-btn"
+                        onclick="togglePassword()">
+
+                        👁
+
+                    </button>
+
+                </div>
+
+                <div class="strength-meter">
+
+                    <div id="strength-fill"></div>
+
+                </div>
+
+                <p id="strength-label">
+                    Awaiting Input...
+                </p>
+
+                <button class="analyze-btn">
+                    ANALYZE THREAT
+                </button>
+
+            </form>
+
+            <form method="POST">
+
+                <button
+                    name="generate"
+                    class="generate-btn">
+
+                    GENERATE SECURE PASSWORD
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+    {% if result %}
+
+    <section class="dashboard">
+
+        <div class="card">
+            <h3>Security Score</h3>
+            <div class="big-number">
+                {{ result.score }}
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Threat Level</h3>
+            <div class="big-number">
+                {{ result.threat_level }}
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Entropy</h3>
+            <div class="big-number">
+                {{ result.entropy }}
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Crack Time</h3>
+            <div class="small-text">
+                {{ result.crack_time }}
+            </div>
+        </div>
+
+    </section>
+
+    <section class="attack-panel">
+
+        <div class="glass-card">
+
+            <h2>Attack Simulation</h2>
+
+            <label>Dictionary Attack</label>
+
+            <div class="risk-bar">
+                <div
+                    class="risk-fill"
+                    style="width: {{ result.dictionary_risk }}%">
+                </div>
+            </div>
+
+            <label>Hybrid Attack</label>
+
+            <div class="risk-bar">
+                <div
+                    class="risk-fill"
+                    style="width: {{ result.hybrid_risk }}%">
+                </div>
+            </div>
+
+            <label>Brute Force</label>
+
+            <div class="risk-bar">
+                <div
+                    class="risk-fill"
+                    style="width: {{ result.bruteforce_risk }}%">
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="recommendations">
+
+        <div class="glass-card">
+
+            <h2>Security Recommendations</h2>
+
+            <ul>
+
+                {% for item in result.suggestions %}
+                <li>{{ item }}</li>
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+    </section>
+
+    {% endif %}
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
